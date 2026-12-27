@@ -38,3 +38,8 @@ alias weather='curl wttr.in'
 if status is-interactive
     starship init fish | source
 end
+# Smart directory jumping & fuzzy history search
+if status is-interactive
+    zoxide init fish | source
+    fzf --fish | source
+end
