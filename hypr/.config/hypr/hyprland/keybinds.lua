@@ -13,7 +13,7 @@ hl.bind(
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("nautilus"))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprshot -m region --raw | satty --filename -"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("google-chrome-stable --enable-blink-features=MiddleClickAutoscroll"))
-hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("rofi -show drun"))
+hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("rofi -modi 'drun,mustafar:~/.config/rofi/command-center.sh' -show drun"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd([[cliphist list | rofi -dmenu -display-columns 2 -p "CLIP" | cliphist decode | wl-copy]]))
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("~/.config/rofi/powermenu.sh"))
 hl.bind(mainMod .. " + H", hl.dsp.exec_cmd("waypaper"))
