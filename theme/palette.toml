@@ -1,0 +1,36 @@
+[meta]
+name = "Mustafar"
+
+[colors.surface]
+void = "#0B0B0D"
+obsidian = "#111114"
+basalt = "#18181D"
+slate = "#222229"
+ash_border = "#2E2E38"
+
+[colors.text]
+primary = "#E6E2DC"
+secondary = "#9A9590"
+muted = "#5F5B57"
+
+[colors.accent]
+sith_crimson = "#DC2626"
+lava_ember = "#EA580C"
+bright_ember = "#F59E0B"
+magma_dim = "#4A1515"
+
+[colors.semantic]
+green = "#6B9E78"
+holo_cyan = "#5E9BB8"
+holo_blue = "#4F7CAC"
+amethyst = "#A675A1"
+
+[fonts]
+ui = "Inter"
+mono = "JetBrainsMono Nerd Font"
+accent = "Aurebesh"
+
+[geometry]
+radius = 2
+border_window = 2
+border_ui = 1

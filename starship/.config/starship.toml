@@ -1,0 +1,86 @@
+# Auto-generated from palette.toml + templates/starship.toml — do not edit manually
+
+# Project Mustafar — Imperial HUD Starship prompt (full path + magma fill bar)
+
+"$schema" = "https://starship.rs/config-schema.json"
+
+palette = "mustafar"
+add_newline = true
+
+format = """
+[┏━](bold sith_crimson)\
+[  ](bold primary bg:sith_crimson)\
+$hostname\
+[ ](bg:basalt)\
+$directory\
+$git_branch\
+$git_status\
+$fill\
+$status\
+$cmd_duration\
+$time
+[┗━](bold sith_crimson)$character"""
+
+[fill]
+symbol = "━"
+style = "magma_dim"
+
+[hostname]
+ssh_only = false
+format = "[$hostname ](bold primary bg:sith_crimson)"
+
+[directory]
+truncate_to_repo = false
+truncation_length = 0
+style = "holo_cyan bg:basalt"
+format = "[$path ]($style)"
+
+[git_branch]
+symbol = " "
+style = "bold lava_ember bg:magma_dim"
+format = "[ $symbol$branch ]($style)"
+
+[git_status]
+style = "bright_ember bg:magma_dim"
+format = "([$all_status$ahead_behind ]($style))"
+
+[status]
+disabled = false
+symbol = "✘"
+success_symbol = "✔"
+format = "[ $symbol ]($style)"
+style = "bold sith_crimson bg:basalt"
+success_style = "green bg:basalt"
+
+[cmd_duration]
+min_time = 2_000
+style = "bright_ember bg:basalt"
+format = "[ $duration ]($style)"
+
+[time]
+disabled = false
+time_format = "%H:%M:%S"
+style = "secondary bg:basalt"
+format = "[ $time ]($style)"
+
+[character]
+success_symbol = "[▶](bold lava_ember) "
+error_symbol = "[▶](bold sith_crimson) "
+
+[palettes.mustafar]
+void = "#0B0B0D"
+obsidian = "#111114"
+basalt = "#18181D"
+slate = "#222229"
+ash_border = "#2E2E38"
+primary = "#E6E2DC"
+secondary = "#9A9590"
+muted = "#5F5B57"
+sith_crimson = "#DC2626"
+lava_ember = "#EA580C"
+bright_ember = "#F59E0B"
+magma_dim = "#4A1515"
+green = "#6B9E78"
+holo_cyan = "#5E9BB8"
+holo_blue = "#4F7CAC"
+amethyst = "#A675A1"

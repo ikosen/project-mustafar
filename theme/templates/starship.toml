@@ -1,0 +1,66 @@
+# Project Mustafar — Imperial HUD Starship prompt (full path + magma fill bar)
+
+"$schema" = "https://starship.rs/config-schema.json"
+
+palette = "mustafar"
+add_newline = true
+
+format = """
+[┏━](bold sith_crimson)\
+[  ](bold primary bg:sith_crimson)\
+$hostname\
+[ ](bg:basalt)\
+$directory\
+$git_branch\
+$git_status\
+$fill\
+$status\
+$cmd_duration\
+$time
+[┗━](bold sith_crimson)$character"""
+
+[fill]
+symbol = "━"
+style = "magma_dim"
+
+[hostname]
+ssh_only = false
+format = "[$hostname ](bold primary bg:sith_crimson)"
+
+[directory]
+truncate_to_repo = false
+truncation_length = 0
+style = "holo_cyan bg:basalt"
+format = "[$path ]($style)"
+
+[git_branch]
+symbol = " "
+style = "bold lava_ember bg:magma_dim"
+format = "[ $symbol$branch ]($style)"
+
+[git_status]
+style = "bright_ember bg:magma_dim"
+format = "([$all_status$ahead_behind ]($style))"
+
+[status]
+disabled = false
+symbol = "✘"
+success_symbol = "✔"
+format = "[ $symbol ]($style)"
+style = "bold sith_crimson bg:basalt"
+success_style = "green bg:basalt"
+
+[cmd_duration]
+min_time = 2_000
+style = "bright_ember bg:basalt"
+format = "[ $duration ]($style)"
+
+[time]
+disabled = false
+time_format = "%H:%M:%S"
+style = "secondary bg:basalt"
+format = "[ $time ]($style)"
+
+[character]
+success_symbol = "[▶](bold lava_ember) "
+error_symbol = "[▶](bold sith_crimson) "

@@ -1,0 +1,174 @@
+/* Project Mustafar — Imperial HUD Waybar stylesheet */
+@import "../mustafar/colors.css";
+
+* {
+  font-family: "JetBrainsMono Nerd Font", "Inter", sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: none;
+  border-radius: 0px;
+  min-height: 0;
+}
+
+window#waybar {
+  background-color: alpha(@obsidian, 0.88);
+  color: @primary;
+  border-bottom: 1px solid @ash_border;
+}
+
+/* Tooltips */
+tooltip {
+  background-color: @obsidian;
+  border: 1px solid @ash_border;
+  border-radius: 2px;
+}
+
+tooltip label {
+  color: @primary;
+  padding: 6px 10px;
+}
+
+/* Left slanted cap: calm Magma Dim + sharp Sith Crimson edge */
+#custom-emblem {
+  background: linear-gradient(
+    68deg,
+    @magma_dim 0%,
+    @magma_dim 68%,
+    @sith_crimson 69%,
+    @sith_crimson 74%,
+    transparent 75%
+  );
+  color: @primary;
+  font-size: 16px;
+  padding: 0 26px 0 14px;
+}
+
+#custom-emblem:hover {
+  background: linear-gradient(68deg, @sith_crimson 0%, @sith_crimson 74%, transparent 75%);
+}
+
+/* Monitor icon before workspaces */
+#custom-monitor {
+  color: @secondary;
+  font-size: 14px;
+  padding: 0 6px 0 10px;
+}
+
+/* Subtle architectural "//" + calm ash-border slant after workspaces */
+#custom-slash {
+  color: @muted;
+  padding: 0 22px 0 10px;
+  background: linear-gradient(
+    112deg,
+    transparent 0%,
+    transparent 62%,
+    @ash_border 63%,
+    @ash_border 82%,
+    transparent 83%
+  );
+}
+
+/* Workspaces */
+#workspaces button {
+  color: @muted;
+  padding: 0 11px;
+  border-bottom: 2px solid transparent;
+  transition: all 120ms ease;
+}
+
+#workspaces button:hover {
+  color: @primary;
+}
+
+#workspaces button.active {
+  color: @primary;
+  font-weight: 700;
+  border-bottom: 2px solid @primary;
+}
+
+#workspaces button.urgent {
+  color: @bright_ember;
+  border-bottom: 2px solid @bright_ember;
+}
+
+/* Architectural "//" + slanted magma accent stripe after workspaces */
+#custom-slash {
+  color: @muted;
+  padding: 0 22px 0 10px;
+  background: linear-gradient(
+    112deg,
+    transparent 0%,
+    transparent 62%,
+    @magma_dim 63%,
+    @magma_dim 82%,
+    transparent 83%
+  );
+}
+
+/* Right status modules with crisp vertical "|" dividers */
+#temperature,
+#battery,
+#custom-steam-controller,
+#custom-discord,
+#custom-pacman {
+  color: @secondary;
+  padding: 0 12px;
+  margin: 7px 0;
+  border-right: 1px solid @ash_border;
+}
+
+#custom-pacman {
+  color: @holo_cyan;
+  border-right: none;
+  padding-right: 14px;
+}
+
+#temperature.critical {
+  color: @sith_crimson;
+  font-weight: 700;
+}
+
+#battery.warning {
+  color: @bright_ember;
+}
+
+#battery.critical {
+  color: @sith_crimson;
+  font-weight: 700;
+}
+
+/* Right slanted cap: sharp Sith Crimson edge + deep calm Magma Dim fill */
+#right-cap {
+  background: linear-gradient(
+    112deg,
+    transparent 0%,
+    transparent 13%,
+    @sith_crimson 14%,
+    @sith_crimson 17%,
+    @magma_dim 18%,
+    @magma_dim 100%
+  );
+  padding: 0 14px 0 28px;
+}
+
+#clock {
+  color: @primary;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding-right: 10px;
+}
+
+#custom-notification {
+  color: @primary;
+  font-size: 15px;
+  padding: 0 6px 0 2px;
+}
+
+#custom-notification.notification {
+  color: @bright_ember;
+}
+
+#custom-notification.dnd-none,
+#custom-notification.dnd-notification {
+  color: @secondary;
+}

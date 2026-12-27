@@ -1,0 +1,140 @@
+// Project Mustafar — Imperial HUD Waybar configuration (diagonal slants + right clock/notification cap)
+{
+  "layer": "top",
+  "position": "top",
+  "output": "DP-6",
+  "height": 34,
+  "spacing": 0,
+  "reload_style_on_change": true,
+
+  "modules-left": [
+    "custom/emblem",
+    "custom/monitor",
+    "hyprland/workspaces",
+    "custom/slash"
+  ],
+  "modules-right": [
+    "temperature",
+    "battery#mouse",
+    "custom/steam-controller",
+    "custom/discord",
+    "custom/pacman",
+    "group/right-cap"
+  ],
+
+  // Left slanted crimson cap: Galactic Empire emblem (opens Rofi)
+  "custom/emblem": {
+    "format": "",
+    "tooltip": false,
+    "on-click": "pkill -x rofi || rofi -show drun"
+  },
+
+  "custom/monitor": {
+    "format": "󰍹",
+    "tooltip": false
+  },
+
+  // Left: 3 persistent workspaces
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "tooltip": false,
+    "persistent-workspaces": {
+      "*": 3
+    }
+  },
+
+  // Left: architectural slash divider after workspaces
+  "custom/slash": {
+    "format": "//",
+    "tooltip": false
+  },
+
+  // Right: Mustafar Core Temp (keep your reboot-safe AMD k10temp path)
+  "temperature": {
+    "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
+    "input-filename": "temp1_input",
+    "critical-threshold": 80,
+    "interval": 5,
+    "format": "CORE {temperatureC}°C",
+    "format-critical": "CORE {temperatureC}°C",
+    "tooltip": false
+  },
+
+  // Right: Logitech mouse battery
+  "battery#mouse": {
+    "bat": "hidpp_battery_0",
+    "interval": 60,
+    "states": {
+      "warning": 20,
+      "critical": 10
+    },
+    "format": "󰍽 {capacity}%",
+    "tooltip": false
+  },
+
+  // Right: Steam Controller script
+  "custom/steam-controller": {
+    "exec": "~/.config/waybar/scripts/steam_controller.sh",
+    "return-type": "json",
+    "interval": 5,
+    "format": "{}",
+    "tooltip": true,
+    "signal": 10
+  },
+
+  // Right: Discord script
+  "custom/discord": {
+    "exec": "~/.config/waybar/scripts/discord.sh",
+    "return-type": "json",
+    "interval": 2,
+    "format": "{}",
+    "tooltip": false,
+    "on-click": "hyprctl dispatch \"hl.dsp.exec_cmd('discord')\""
+  },
+
+  // Right: Pacman / AUR updates via yay
+  "custom/pacman": {
+    "format": "{icon}{0}",
+    "return-type": "json",
+    "exec-if": "which waybar-updates",
+    "exec": "waybar-updates",
+    "tooltip": false,
+    "on-click": "ghostty -e sh -c 'yay; echo \"Done — press Enter to close\"; read'",
+    "format-icons": {
+      "pending-updates": "󰏔 ",
+      "updated": ""
+    }
+  },
+
+  // Right slanted crimson cap: Clock + SwayNC bell combined
+  "group/right-cap": {
+    "orientation": "horizontal",
+    "modules": [
+      "clock",
+      "custom/notification"
+    ]
+  },
+
+  "clock": {
+    "format": "{:%H:%M}",
+    "tooltip": false,
+    "on-click": "swaync-client -t -sw"
+  },
+
+  "custom/notification": {
+    "tooltip": false,
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "󰂚",
+      "none": "󰂜",
+      "dnd-notification": "󰂛",
+      "dnd-none": "󰂛"
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  }
+}

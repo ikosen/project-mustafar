@@ -1,0 +1,322 @@
+/* Project Mustafar — Clean SwayNC stylesheet (no default shadows, borders or scrollbars) */
+@import "../mustafar/colors.css";
+
+* {
+  font-family: "Inter", "JetBrainsMono Nerd Font", sans-serif;
+  color: @primary;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* Hide scrollbars completely (mouse-wheel scrolling still works) */
+scrollbar,
+scrollbar trough,
+scrollbar slider {
+  opacity: 0;
+  min-width: 0;
+  min-height: 0;
+  background: transparent;
+  border: none;
+}
+
+/* Star Wars / Fortress Vader empty-state placeholder */
+.control-center-list-placeholder {
+  background-image: url("imperial-emblem.png");
+  background-repeat: no-repeat;
+  background-position: center 16px;
+  background-size: 72px;
+  min-height: 155px;
+  padding: 125px 0 12px 0;
+  opacity: 0.85;
+}
+
+/* Hide SwayNC's default grey speech-bubble icon */
+.control-center-list-placeholder image {
+  opacity: 0;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Render "No Notifications" in Aurebesh (or swap to JetBrainsMono Nerd Font if you prefer readable) */
+.control-center-list-placeholder label {
+  font-family: "Aurebesh", "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+  color: @sith_crimson;
+  letter-spacing: 0.08em;
+}
+
+/* Floating notification popups */
+.notification-row {
+  outline: none;
+  margin: 6px 8px 0 0;
+}
+
+.notification {
+  background-color: alpha(@obsidian, 0.95);
+  border: 1px solid @ash_border;
+  border-left: 3px solid @holo_cyan;
+  border-radius: 2px;
+  padding: 10px 12px;
+  margin: 0;
+}
+
+.notification.critical {
+  border-left-color: @sith_crimson;
+  background-color: alpha(@magma_dim, 0.95);
+}
+
+.summary {
+  color: @primary;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.body {
+  color: @secondary;
+  font-size: 12px;
+}
+
+.time {
+  color: @muted;
+  font-size: 11px;
+}
+
+.close-button {
+  background-color: transparent;
+  color: @secondary;
+  border-radius: 2px;
+  padding: 2px 6px;
+}
+
+.close-button:hover {
+  background-color: @slate;
+  color: @sith_crimson;
+}
+
+.notification-action {
+  background-color: @basalt;
+  border: 1px solid @ash_border;
+  border-radius: 2px;
+  color: @primary;
+  margin-top: 6px;
+  padding: 4px 8px;
+}
+
+.notification-action:hover {
+  background-color: @slate;
+  border-color: @sith_crimson;
+}
+
+/* Control Center drawer with Mustafar Crimson -> Lava gradient border */
+.control-center {
+  background-color: alpha(@obsidian, 0.96);
+  border: 2px solid transparent;
+  border-image: linear-gradient(135deg, @sith_crimson, @lava_ember) 1;
+  padding: 18px;
+}
+
+.control-center .notification-row {
+  margin: 10px 8px 0 8px;
+}
+
+.control-center .notification {
+  background-color: @basalt;
+}
+
+/* Title widget (flat, no rounded box) */
+.widget-title {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid @ash_border;
+  border-radius: 0;
+  padding: 0 0 10px 0;
+  margin: 0 0 10px 0;
+}
+
+.widget-title > label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: @sith_crimson;
+}
+
+.widget-title > button {
+  background-color: @basalt;
+  border: 1px solid @ash_border;
+  border-radius: 2px;
+  color: @secondary;
+  font-size: 12px;
+  padding: 4px 10px;
+}
+
+.widget-title > button:hover {
+  background-color: @sith_crimson;
+  border-color: @sith_crimson;
+  color: @primary;
+}
+
+/* Do Not Disturb toggle */
+.widget-dnd {
+  background-color: @basalt;
+  border: 1px solid @ash_border;
+  border-radius: 2px;
+  padding: 8px 10px;
+  margin: 0 0 10px 0;
+  font-size: 13px;
+}
+
+.widget-dnd > switch {
+  background-color: @slate;
+  border: 1px solid @ash_border;
+  border-radius: 2px;
+}
+
+.widget-dnd > switch:checked {
+  background-color: @sith_crimson;
+  border-color: @sith_crimson;
+}
+
+.widget-dnd > switch slider {
+  background-color: @primary;
+  border-radius: 2px;
+}
+
+.control-center-list {
+  min-height: 0;
+}
+
+.control-center-list-placeholder {
+  color: @muted;
+  font-size: 12px;
+  min-height: 0;
+  padding: 12px 0;
+}
+
+overshoot.top {
+  background-image: radial-gradient(farthest-side at top, alpha(@lava_ember, 1.00), transparent);
+}
+
+overshoot.bottom {
+  background-image: radial-gradient(farthest-side at bottom, alpha(@lava_ember, 1.00), transparent);
+}
+
+/* Notification cards: subtle Ash Border + urgency-colored left accent stripe */
+.floating-notifications .notification-row {
+  margin: 12px 16px 0 0;
+}
+
+.floating-notifications .notification-background {
+  background: transparent;
+  padding: 0;
+}
+
+.notification,
+.floating-notifications .notification {
+  background-color: alpha(@obsidian, 0.95);
+  border: 1px solid @ash_border;
+  border-left: 3px solid @lava_ember;
+  border-radius: 2px;
+  padding: 12px 14px;
+}
+
+.notification.low,
+.floating-notifications .notification.low {
+  border-left-color: @holo_cyan;
+}
+
+.notification.normal,
+.floating-notifications .notification.normal {
+  border-left-color: @lava_ember;
+}
+
+.notification.critical,
+.floating-notifications .notification.critical {
+  border-left-color: @sith_crimson;
+  background-color: alpha(@magma_dim, 0.95);
+}
+
+/* Mustafar calendar widget */
+.widget-calendar {
+  background-color: @basalt;
+  border: 1px solid @ash_border;
+  border-radius: 2px;
+  padding: 10px 12px;
+  margin: 0 0 12px 0;
+}
+
+.widget-calendar calendar {
+  background: transparent;
+  border: none;
+  color: @primary;
+  font-size: 12px;
+}
+
+/* Weekday column headers (Mon, Tue, ...) */
+.widget-calendar calendar > grid > label.day-name {
+  color: @lava_ember;
+  font-weight: 700;
+}
+
+/* ISO week numbers on the left */
+.widget-calendar calendar > grid > label.week-number {
+  color: @holo_cyan;
+}
+
+/* Days belonging to previous/next month */
+.widget-calendar calendar > grid > label.other-month {
+  color: @muted;
+}
+
+/* Today & selected day (sharp 2px instead of rounded pill) */
+.widget-calendar calendar > grid > label.today,
+.widget-calendar calendar > grid > label.day-number:selected {
+  background-color: @sith_crimson;
+  color: @primary;
+  border-radius: 2px;
+  font-weight: 700;
+}
+
+/* Clean notification hover (strip SwayNC's default rounded grey hover) */
+.notification-row:focus,
+.notification-row:hover,
+.notification-default-action,
+.notification-default-action:hover,
+.notification-content {
+  background: transparent;
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.control-center .notification:hover {
+  background-color: @slate;
+}
+
+/* Clean close (X) button — sharp 2px instead of rounded circle */
+.close-button {
+  background: @basalt;
+  color: @secondary;
+  border: 1px solid @ash_border;
+  border-radius: 2px;
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0;
+  margin: 4px;
+}
+
+.close-button:hover {
+  background: @sith_crimson;
+  border-color: @sith_crimson;
+  color: @primary;
+}
+
+/* Remove GTK's grey focus/selection box around the first notification row */
+.control-center list row,
+.control-center list row:selected,
+.control-center list row:focus,
+.control-center list row:hover,
+.notification-row:focus,
+.notification-row:selected {
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+}

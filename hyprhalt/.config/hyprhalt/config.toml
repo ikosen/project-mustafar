@@ -1,0 +1,21 @@
+# Auto-generated from palette.toml + templates/hyprhalt.toml — do not edit manually
+# Project Mustafar — Hyprhalt graceful shutdown overlay
+
+[timing]
+sigterm_delay = 8    # Seconds before escalating to SIGTERM
+sigkill_delay = 15   # Seconds before escalating to SIGKILL
+
+[colors]
+backdrop = "#0B0B0D"
+backdrop_opacity = 0.92
+modal_bg = "#111114"
+modal_border = "#DC2626"
+text_primary = "#E6E2DC"
+text_secondary = "#9A9590"
+accent_danger = "#DC2626"
+status_alive = "#F59E0B"
+status_closed = "#6B9E78"
+
+[ui]
+border_radius = 2
+modal_border_radius = 2

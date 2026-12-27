@@ -1,0 +1,20 @@
+/* Auto-generated from palette.toml — do not edit manually */
+
+* {
+    void: #0B0B0D;
+    obsidian: #111114;
+    basalt: #18181D;
+    slate: #222229;
+    ash-border: #2E2E38;
+    primary: #E6E2DC;
+    secondary: #9A9590;
+    muted: #5F5B57;
+    sith-crimson: #DC2626;
+    lava-ember: #EA580C;
+    bright-ember: #F59E0B;
+    magma-dim: #4A1515;
+    green: #6B9E78;
+    holo-cyan: #5E9BB8;
+    holo-blue: #4F7CAC;
+    amethyst: #A675A1;
+}

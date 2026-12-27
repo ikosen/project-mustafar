@@ -1,0 +1,12 @@
+# Internal planning notes & local previews
+KONZEPT.md
+preview/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Editor & backup files
+*.bak
+*.swp
+*~

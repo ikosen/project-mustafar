@@ -1,0 +1,74 @@
+/* Project Mustafar — Rofi theme */
+@import "~/.config/mustafar/colors.rasi"
+
+* {
+    font: "Inter 12";
+    background-color: transparent;
+    text-color: @primary;
+    margin: 0;
+    padding: 0;
+}
+
+window {
+    width: 520px;
+    background-color: @obsidian;
+    border: 1px;
+    border-color: @ash-border;
+    border-radius: 2px;
+    padding: 16px;
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+    spacing: 12px;
+}
+
+inputbar {
+    background-color: @basalt;
+    border: 1px;
+    border-color: @sith-crimson;
+    border-radius: 2px;
+    padding: 10px 12px;
+    spacing: 10px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @sith-crimson;
+    font: "JetBrainsMono Nerd Font Bold 11";
+}
+
+entry {
+    placeholder: "Search…";
+    placeholder-color: @muted;
+}
+
+listview {
+    lines: 7;
+    columns: 1;
+    spacing: 4px;
+    fixed-height: false;
+}
+
+element {
+    padding: 9px 12px;
+    border-radius: 2px;
+    border: 0px 0px 0px 2px;
+    border-color: transparent;
+    spacing: 10px;
+}
+
+element selected.normal {
+    background-color: @slate;
+    border-color: @sith-crimson;
+    text-color: @primary;
+}
+
+element-icon {
+    size: 20px;
+}
+
+element-text {
+    text-color: inherit;
+    vertical-align: 0.5;
+}

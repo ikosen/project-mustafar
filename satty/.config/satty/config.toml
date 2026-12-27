@@ -1,0 +1,55 @@
+# Auto-generated from palette.toml + templates/satty.toml — do not edit manually
+# Project Mustafar — Satty screenshot annotation config
+
+[general]
+fullscreen = false
+early-exit = true
+initial-tool = "brush"
+copy-command = "wl-copy"
+annotation-size-factor = 2
+output-filename = "/tmp/screenshot-%Y-%m-%d_%H:%M:%S.png"
+save-after-copy = false
+default-hide-toolbars = false
+focus-toggles-toolbars = false
+primary-highlighter = "block"
+disable-notifications = false
+actions-on-right-click = []
+actions-on-enter = ["save-to-clipboard", "exit"]
+actions-on-escape = ["exit"]
+no-window-decoration = true
+brush-smooth-history-size = 10
+
+[keybinds]
+"p" = "pointer"
+"c" = "crop"
+"b" = "brush"
+"i" = "line"
+"z" = "arrow"
+"r" = "rectangle"
+"e" = "ellipse"
+"t" = "text"
+"m" = "marker"
+"u" = "blur"
+"g" = "highlight"
+
+[font]
+family = "Inter"
+style = "Regular"
+
+[color-palette]
+palette = [
+    "#DC2626",
+    "#EA580C",
+    "#F59E0B",
+    "#5E9BB8",
+    "#6B9E78",
+    "#E6E2DC"
+]
+custom = [
+    "#DC2626",
+    "#EA580C",
+    "#F59E0B",
+    "#5E9BB8",
+    "#6B9E78",
+    "#E6E2DC"
+]

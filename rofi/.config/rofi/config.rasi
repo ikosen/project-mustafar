@@ -1,0 +1,13 @@
+/* Project Mustafar — Rofi configuration */
+configuration {
+    modi: "drun,run";
+    show-icons: true;
+    display-drun: "APPS";
+    display-run: "RUN";
+    drun-display-format: "{name}";
+    disable-history: false;
+    hide-scrollbar: true;
+    sidebar-mode: false;
+}
+
+@theme "mustafar"
