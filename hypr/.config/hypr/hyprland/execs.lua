@@ -1,6 +1,5 @@
 -- Autostart services & apps
 hl.on("hyprland.start", function()
-	hl.exec_cmd("wl-paste -p --watch wl-copy -pc")
 	hl.exec_cmd("systemctl --user start hyprpolkitagent")
 	hl.exec_cmd("hyprctl setcursor Bibata-Modern-Classic 32")
 	hl.exec_cmd("hypridle")
