@@ -6,10 +6,14 @@ A minimalist, architectural **Arch Linux + Hyprland** rice inspired by *Mustafar
 
 ## Screenshots
 
-<!-- Drop your captures into screenshots/ and uncomment the lines below: -->
-<!-- ![Desktop](screenshots/desktop.png) -->
-<!-- ![Control Center & Calendar](screenshots/swaync.png) -->
-<!-- ![Launcher](screenshots/rofi.png) -->
+### Desktop (Waybar, Ghostty, Starship & Fastfetch)
+![Desktop](screenshots/desktop.png)
+
+### Control Center & Calendar (SwayNC)
+![Control Center & Calendar](screenshots/swaync.png)
+
+### Launcher (Rofi)
+![Launcher](screenshots/rofi.png)
 
 ---
 
