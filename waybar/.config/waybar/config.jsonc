@@ -19,6 +19,7 @@
     "custom/steam-controller",
     "custom/discord",
     "custom/pacman",
+    "custom/backup",
     "group/right-cap"
   ],
 
@@ -104,6 +105,16 @@
       "pending-updates": "󰏔 ",
       "updated": ""
     }
+  },
+
+  // Right: Restic Backup Status (Lokal + Cloud)
+  "custom/backup": {
+    "exec": "~/.config/waybar/scripts/backup_status.sh",
+    "return-type": "json",
+    "interval": 60,
+    "format": "{}",
+    "tooltip": true,
+    "on-click": "ghostty -e sh -c 'systemctl --user status restic-backup.service restic-cloud.service --no-pager; echo; echo \"Enter zum Schließen...\"; read'"
   },
 
   // Right slanted crimson cap: Clock + SwayNC bell combined

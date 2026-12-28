@@ -54,20 +54,6 @@ tooltip label {
   padding: 0 6px 0 10px;
 }
 
-/* Subtle architectural "//" + calm ash-border slant after workspaces */
-#custom-slash {
-  color: @muted;
-  padding: 0 22px 0 10px;
-  background: linear-gradient(
-    112deg,
-    transparent 0%,
-    transparent 62%,
-    @ash_border 63%,
-    @ash_border 82%,
-    transparent 83%
-  );
-}
-
 /* Workspaces */
 #workspaces button {
   color: @muted;
@@ -110,7 +96,8 @@ tooltip label {
 #battery,
 #custom-steam-controller,
 #custom-discord,
-#custom-pacman {
+#custom-pacman,
+#custom-backup {
   color: @secondary;
   padding: 0 12px;
   margin: 7px 0;
@@ -119,8 +106,34 @@ tooltip label {
 
 #custom-pacman {
   color: @holo_cyan;
+}
+
+#custom-discord {
+  color: #5865F2;
+}
+
+#custom-discord.unread {
+  color: @sith_crimson;
+  font-weight: 700;
+}
+
+/* Restic backup status (last module before right cap) */
+#custom-backup {
   border-right: none;
   padding-right: 14px;
+}
+
+#custom-backup.ok {
+  color: @green;       /* or @secondary if you prefer it completely neutral */
+}
+
+#custom-backup.running {
+  color: @holo_cyan;   /* active backup transfer */
+}
+
+#custom-backup.critical {
+  color: @sith_crimson;
+  font-weight: 700;
 }
 
 #temperature.critical {
